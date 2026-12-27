@@ -1,241 +1,516 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Metadata of the Webpage -->
-  <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Portfolio Website" />
-  <meta name="author" content="Aditya Mishra" />
-  <meta name="keywords" content="Aditya Mishra, Aditya Mishra Amity, Aditya Mishra Amity MV, Aditya Mishra IIITD, Aditya Mishra Indraprastha Institute of Information Technology, Aditya Mishra New Delhi, Aditya Mishra amity vasundhara, Aditya Mishra AMITY VASUNDHARA, Aditya Mishra Sopra Steria, Aditya Mishra, Aditya Mishra Website, Aditya Mishra iiitd, Aditya Mishra amity mv, Aditya Mishra amity vasundhara" />
-  <link rel="shortcut icon" href="./assets/img/faviconn.ico" />
-  <title>Aditya Mishra</title>
-  <link rel="stylesheet" href="./assets/css/main.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
-  <style>
-    .cloud-container {
-      position: fixed;
-      top: 20px;
-      right: -320px;
-      width: 300px;
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 20px;
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1), 0 6px 6px rgba(0, 0, 0, 0.1);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      animation: floatIn 12s ease-in-out infinite;
-      transform-origin: center right;
-    }
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aditya Mishra · AI and Backend Engineer</title>
+<meta name="description" content="Aditya Mishra builds AI systems people actually use: retrieval, agents and guardrails in production, plus published research in WiFi sensing. Backend and AI engineer, IIIT Delhi graduate." />
+<meta name="author" content="Aditya Mishra" />
+<meta name="keywords" content="Aditya Mishra, AI Engineer, Backend Engineer, RAG, AI Agents, LLM, IIIT Delhi, IIITD, Machine Learning, Gurugram" />
+<meta property="og:title" content="Aditya Mishra · AI and Backend Engineer" />
+<meta property="og:description" content="I build AI systems that people actually use." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://aditya-0109.github.io/Portfolio-Website/" />
+<meta property="og:image" content="https://aditya-0109.github.io/Portfolio-Website/assets/img/aditya.jpg" />
+<meta name="theme-color" content="#0b0c0e" />
+<link rel="icon" href="./assets/img/favicon.ico" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5.1.0/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5.1.0/400-italic.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter-tight@5.1.0/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.1.0/400.css" />
+<style>
+:root{
+  --ink:#0b0c0e; --ink-2:#121418; --ink-3:#1a1d23; --line:#262a32;
+  --paper:#ece8df; --mute:#9a9a94; --dim:#63655f;
+  --sig:#d4ff4a; --sig-2:#7cf0c8; --warm:#ff8a4c;
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"Inter Tight Variable","Inter Tight", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--sig);color:var(--ink)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-weight:400}
+.wrap{padding:0 var(--pad);max-width:1440px;margin:0 auto}
 
-    .cloud-text {
-      font-size: 18px;
-      color: #333;
-      font-family: 'Arial', sans-serif;
-      text-align: center;
-      opacity: 0;
-      animation: fadeIn 2s ease-in-out 1s forwards;
-    }
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);mix-blend-mode:difference;color:#fff}
+nav .brand{font-family:var(--serif);font-size:26px;font-style:italic}
+nav ul{display:flex;gap:28px;list-style:none}
+nav li a{opacity:.8;transition:opacity .2s}
+nav li a:hover{opacity:1}
+.kbd{border:1px solid currentColor;border-radius:6px;padding:3px 8px;opacity:.75;cursor:pointer;background:none;color:inherit;font:inherit}
+@media (max-width:820px){nav ul{display:none}}
 
-    .cloud-text strong {
-      display: block;
-      font-size: 22px;
-      margin-bottom: 10px;
-    }
+/* hero */
+#hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:6vh;overflow:hidden}
+#field{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-in{position:relative;z-index:2;pointer-events:none}
+.hero-in a,.hero-in button{pointer-events:auto}
+.eyebrow{display:flex;gap:14px;align-items:center;color:var(--mute);margin-bottom:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 0 rgba(212,255,74,.6);animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(212,255,74,.55)}80%,100%{box-shadow:0 0 0 14px rgba(212,255,74,0)}}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(76px,15vw,210px);line-height:.86;letter-spacing:-.025em}
+h1 em{color:var(--sig);font-style:italic}
+.hero-sub{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;margin-top:38px;align-items:end}
+.hero-sub p{font-size:clamp(18px,1.7vw,23px);max-width:620px;color:#d9d5cb}
+.hero-sub p b{color:var(--paper);font-weight:600}
+.hint{color:var(--dim);justify-self:end;text-align:right;max-width:300px}
+.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;border:1px solid var(--line);background:rgba(18,20,24,.7);backdrop-filter:blur(8px);font-weight:500;transition:.25s}
+.btn:hover{border-color:var(--sig);color:var(--sig)}
+.btn.solid{background:var(--sig);color:var(--ink);border-color:var(--sig)}
+.btn.solid:hover{background:transparent;color:var(--sig)}
+@media (max-width:820px){.hero-sub{grid-template-columns:1fr}.hint{justify-self:start;text-align:left}}
 
-    .cloud-text-item {
-      display: block;
-      margin-bottom: 10px;
-    }
+/* ticker */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;background:var(--ink-2)}
+.ticker-track{display:inline-flex;animation:tick 42s linear infinite}
+.ticker span{padding:20px 34px;display:inline-flex;gap:14px;align-items:baseline}
+.ticker b{font-family:var(--serif);font-weight:400;font-size:38px;color:var(--sig)}
+.ticker i{font-style:normal;color:var(--mute)}
+@keyframes tick{to{transform:translateX(-50%)}}
 
-    .cloud-container i {
-      font-size: 36px;
-      color: #000;
-      margin: 0 15px;
-    }
+/* sections */
+section{padding:clamp(90px,13vh,150px) 0}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:30px;margin-bottom:60px;align-items:baseline}
+.sec-head .mono{color:var(--sig)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.5vw,96px);line-height:.95;letter-spacing:-.02em}
+h2 em{font-style:italic;color:var(--mute)}
+@media (max-width:820px){.sec-head{grid-template-columns:1fr;gap:14px}}
 
-    @keyframes floatIn {
-      0%, 100% {
-        transform: translateX(0) rotate(0deg);
-        right: -320px;
-      }
-      50% {
-        transform: translateX(-340px) rotate(-2deg);
-        right: 20px;
-      }
-    }
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:start}
+.portrait{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1;background:var(--ink-3)}
+.portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.95);transition:filter .6s, transform .8s}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(212,255,74,.22),transparent 55%);mix-blend-mode:screen;pointer-events:none}
+.portrait:hover img{filter:none;transform:scale(1.03)}
+.portrait .tag{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(11,12,14,.75);backdrop-filter:blur(6px);padding:7px 11px;border-radius:8px}
+.about-text p{font-size:clamp(20px,2vw,27px);line-height:1.45;margin-bottom:24px;color:#d9d5cb}
+.about-text p strong{color:var(--paper);font-weight:600}
+.about-text .hl{color:var(--sig)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:36px}
+.facts div{background:var(--ink);padding:20px}
+.facts .mono{color:var(--dim);display:block;margin-bottom:8px}
+@media (max-width:820px){.about{grid-template-columns:1fr}.portrait{max-width:320px}.facts{grid-template-columns:1fr}}
 
-    @keyframes fadeIn {
-      0% {
-        opacity: 0;
-      }
-      100% {
-        opacity: 1;
-      }
-    }
+/* systems */
+.sys{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{position:relative;background:var(--ink-2);border:1px solid var(--line);border-radius:22px;padding:30px;overflow:hidden;transition:border-color .3s, transform .3s}
+.card:hover{border-color:#3a3f49}
+.card .mono{color:var(--dim)}
+.card h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.4vw,50px);line-height:1;margin:14px 0 14px}
+.card p{color:#c9c5bb;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-family:var(--mono);font-size:11.5px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--mute)}
+.big{grid-column:span 12;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px;align-items:center}
+.half{grid-column:span 6}
+.stat-row{display:flex;gap:36px;margin-top:26px;flex-wrap:wrap}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:46px;color:var(--sig);line-height:1}
+.stat span{color:var(--mute);font-size:14px}
+@media (max-width:980px){.big{grid-template-columns:1fr}.half{grid-column:span 12}}
 
-    .header-icons i {
-      font-size: 2rem;
-      margin: 0 10px;
-    }
-  </style>
+/* scout diagram */
+.diagram{width:100%;height:auto;display:block}
+.diagram text{font-family:var(--mono);font-size:11px;fill:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.diagram .node rect{fill:var(--ink);stroke:var(--line)}
+.diagram .node.core rect{stroke:var(--sig)}
+.diagram .node.core text{fill:var(--sig)}
+.diagram path{fill:none;stroke:#2c313a;stroke-width:1.3}
+.diagram .pkt{fill:var(--sig)}
+.diagram .pkt.b{fill:var(--sig-2)}
+
+/* research */
+.paper{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;background:linear-gradient(135deg,#14170f,#0f1114 60%);border:1px solid #2b331a;border-radius:24px;padding:clamp(26px,4vw,52px);margin-bottom:18px}
+.paper h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.2vw,48px);line-height:1.05;margin:16px 0 18px}
+.paper p{color:#c9c5bb}
+.paper .venue{color:var(--sig)}
+.wave{width:100%;height:220px}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:900px){.paper,.res-grid{grid-template-columns:1fr}}
+
+/* projects */
+.proj-list{border-top:1px solid var(--line)}
+.proj{display:grid;grid-template-columns:70px minmax(0,1.1fr) minmax(0,1.3fr) 150px;gap:24px;padding:30px 0;border-bottom:1px solid var(--line);align-items:baseline;position:relative;transition:padding .35s}
+.proj::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(212,255,74,.07),transparent 70%);opacity:0;transition:opacity .35s;pointer-events:none}
+.proj:hover::before{opacity:1}
+.proj:hover{padding-left:14px}
+.proj .n{color:var(--dim)}
+.proj h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,42px);line-height:1}
+.proj p{color:#bdb9af}
+.proj .t{color:var(--mute);text-align:right}
+.proj.feat h3{color:var(--sig)}
+@media (max-width:900px){.proj{grid-template-columns:1fr;gap:10px}.proj .t{text-align:left}}
+
+/* timeline */
+.tl{position:relative;border-left:1px solid var(--line);margin-left:6px}
+.tl-item{position:relative;padding:0 0 46px 38px}
+.tl-item::before{content:"";position:absolute;left:-6px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid var(--dim)}
+.tl-item.now::before{border-color:var(--sig);background:var(--sig);box-shadow:0 0 18px rgba(212,255,74,.6)}
+.tl-item .mono{color:var(--dim)}
+.tl-item h3{font-size:24px;font-weight:600;margin:6px 0 2px}
+.tl-item h4{font-weight:400;color:var(--mute);margin-bottom:10px}
+.tl-item ul{list-style:none;color:#c9c5bb;max-width:760px}
+.tl-item li{padding-left:18px;position:relative;margin-bottom:6px}
+.tl-item li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:1px;background:var(--sig)}
+
+/* toolbox */
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tools .card{padding:26px}
+.tools h3{font-family:var(--sans);font-size:15px;font-weight:600;margin:0 0 16px;letter-spacing:.01em}
+.tools .chip{color:#cfcbc1}
+@media (max-width:980px){.tools{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.tools{grid-template-columns:1fr}}
+
+/* honours */
+.hon{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.hon .card h3{font-size:clamp(28px,2.6vw,38px)}
+@media (max-width:980px){.hon{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.hon{grid-template-columns:1fr}}
+
+/* contact */
+#contact{padding-bottom:60px}
+.mail{display:block;font-family:var(--serif);font-size:clamp(40px,8.4vw,140px);line-height:.95;letter-spacing:-.02em;word-break:break-word;transition:color .3s}
+.mail:hover{color:var(--sig)}
+.mail em{font-style:italic}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:90px;padding-top:26px;color:var(--dim)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* command palette */
+#pal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;justify-content:center;padding-top:16vh;background:rgba(5,6,7,.6);backdrop-filter:blur(6px)}
+#pal.open{display:flex}
+.pal-box{width:min(560px,92vw);background:var(--ink-2);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pal-box input{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 20px;color:var(--paper);font:500 17px var(--sans);outline:none}
+.pal-box ul{list-style:none;max-height:340px;overflow:auto;padding:8px}
+.pal-box li{padding:11px 14px;border-radius:10px;display:flex;justify-content:space-between;cursor:pointer;color:#cfcbc1}
+.pal-box li.on{background:var(--ink-3);color:var(--sig)}
+.pal-box li span{color:var(--dim);font-family:var(--mono);font-size:11px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--sig);color:var(--ink);padding:10px 18px;border-radius:999px;font-weight:600;transition:.35s;z-index:120}
+#toast.show{opacity:1;transform:translateX(-50%)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
-  <div id="particles-js">
-    <div class="header">
-      <h1>
-        <span class="site-title">Aditya Mishra</span>
-        <span class="site-description">B.Tech Senior @IIITD</span>
-      </h1>
-      <div class="header-icons">
-        <a aria-label="My LinkedIn Profile" target="_blank" href="https://www.linkedin.com/in/aditya-mishra-50a224252/">
-          <i class="fa-brands fa-linkedin fa-2xl" style="color: #74C0FC;"></i>
-        </a>
-        <a aria-label="My Github Profile" target="_blank" href="https://github.com/Aditya-0109">
-          <i class="fa-brands fa-github fa-2xl" style="color: #74C0FC;"></i>
-        </a>
-        <a aria-label="My Résumé" target="_blank" href="https://drive.google.com/file/d/1JwNdCeRcCGRF7fMW0N2Pz3-wmBsBA-ha/view?usp=sharing">
-          <i class="fa-solid fa-file-pdf fa-2xl" style="color: #74C0FC;"></i>
-        </a>
-        <a aria-label="My Codeforces Profile" target="_blank" href="https://codeforces.com/profile/Aditya_2021125">
-          <i class="fa-solid fa-laptop-code fa-2xl" style="color: #74C0FC;"></i>
-        </a>
-        <a aria-label="Send Email" href="mailto: aditya21125@iiitd.ac.in" target="_blank">
-          <i class="fa-solid fa-envelope fa-2xl" style="color: #74C0FC;"></i>
-        </a>
+
+<nav>
+  <a href="#hero" class="brand">am.</a>
+  <ul class="mono">
+    <li><a href="#about">About</a></li>
+    <li><a href="#systems">Systems</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="kbd mono" id="palBtn" aria-label="Open quick menu">⌘K</button>
+</nav>
+
+<header id="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div class="eyebrow mono"><span class="dot"></span>AI and Backend Engineer · Gurugram, India</div>
+    <h1>Aditya<br><em>Mishra</em></h1>
+    <div class="hero-sub">
+      <div>
+        <p>I build AI systems that people actually use. At FNZ I built the <b>retrieval, agent workflows and guardrails</b> behind Scout, an AI engineering assistant used by <b>5,000+ employees</b>. Before that, I taught WiFi signals to read human attention, and published it.</p>
+        <div class="cta">
+          <a class="btn solid" href="#systems">See the work ↓</a>
+          <a class="btn" href="mailto:adityamishra2024@gmail.com">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/aditya-mishra-50a224252/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
       </div>
+      <div class="hint mono">Move your cursor (or a finger) through the field. You are the signal it is sensing.</div>
     </div>
-    <a class="down" href="#about" data-scroll>
-      <i class="fas fa-angles-down fa-bounce" aria-hidden="true"></i>
-    </a>
   </div>
+</header>
 
-  <!-- Cloud Animation Container
-  <div class="cloud-container">
-    <p class="cloud-text">
-      <strong>#opentowork</strong><br>
-      <span class="cloud-text-item">• Available for Full-time from May 2025 onwards</span><br>
-      <span class="cloud-text-item">• Available for 6-month internship from December 2024 onwards</span>
-    </p>
-  </div> -->
+<div class="ticker" aria-label="Highlights">
+  <div class="ticker-track">
+    <span><b>5K+</b><i>employees use Scout</i></span>
+    <span><b>~5.7K</b><i>queries a day</i></span>
+    <span><b>100K+</b><i>client tax reports automated a year</i></span>
+    <span><b>~20%</b><i>fewer database round-trips</i></span>
+    <span><b>10+</b><i>production incidents resolved</i></span>
+    <span><b>95%+</b><i>accuracy, WiFi engagement sensing</i></span>
+    <span><b>1,000+</b><i>algorithm problems solved</i></span>
+    <span><b>5K+</b><i>employees use Scout</i></span>
+    <span><b>~5.7K</b><i>queries a day</i></span>
+    <span><b>100K+</b><i>client tax reports automated a year</i></span>
+    <span><b>~20%</b><i>fewer database round-trips</i></span>
+    <span><b>10+</b><i>production incidents resolved</i></span>
+    <span><b>95%+</b><i>accuracy, WiFi engagement sensing</i></span>
+    <span><b>1,000+</b><i>algorithm problems solved</i></span>
+  </div>
+</div>
 
-  <!-- About Section -->
-  <section id="about">
-    <div class="user-details">
-      <h1>My Story</h1>
-      <picture>
-        <source
-          type="image/webp"
-          srcset="./assets/img/webp/Professional-Picture-M.webp"
-          alt="Professional Me"
-          width="20%"
-          style="border-radius: 50%"
-        />
-        <img
-          src="./assets/img/jpg/Professional-Picture-Me_2.jpg"
-          alt="Professional Me"
-          width="20%"
-          style="border-radius: 50%"
-        />
-      </picture>
-      <p>
-        A passionate technology enthusiast with a knack for tackling important real-world challenges. My experience spans across machine learning, natural language processing, computer vision, software development, and data analytics, where I focus on creating solutions that drive innovation and efficiency.
-
-With a foundation in competitive programming, I approach challenges with a strategic and analytical mindset. I’m passionate about collaborating on projects that harness advanced technology to solve complex problems and make a lasting impact.
-      </p>
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="mono">01 / About</span><h2>Engineer by training,<br><em>builder by habit.</em></h2></div>
+    <div class="about">
+      <figure class="portrait rv">
+        <picture>
+          <source srcset="./assets/img/aditya.webp" type="image/webp" />
+          <img src="./assets/img/aditya.jpg" alt="Portrait of Aditya Mishra" loading="lazy" width="720" height="720" />
+        </picture>
+        <figcaption class="tag mono">Aditya Mishra</figcaption>
+      </figure>
+      <div class="about-text rv">
+        <p>I'm an <strong>Analyst Developer (Backend Engineer) at FNZ</strong>, a global wealth-tech platform, where I work across both halves of modern software: the <span class="hl">production backend</span> that moves real money and the <span class="hl">AI layer</span> that helps engineers move faster.</p>
+        <p>I graduated with a B.Tech from <strong>IIIT Delhi</strong> in 2025. Along the way I did research on WiFi sensing, clinical time series and AI-generated images, and spent a lot of evenings on Codeforces. These days I care most about one question: <strong>does this AI system hold up when thousands of people rely on it?</strong></p>
+        <div class="facts">
+          <div><span class="mono">Now</span>Backend + AI at FNZ</div>
+          <div><span class="mono">Focus</span>RAG, agents, evals, guardrails</div>
+          <div><span class="mono">Base</span>Gurugram, India</div>
+        </div>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="user">
-      <div class="tech">
-        <i class="devicon-python-plain colored"></i>
-        <i class="devicon-java-plain-wordmark colored"></i>
-        <i class="devicon-cplusplus-plain colored"></i>
-        <i class="devicon-mysql-plain-wordmark"></i>
-        <i class="devicon-amazonwebservices-plain-wordmark colored"></i>
-        
-      </div>
+<section id="systems">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="mono">02 / Systems</span><h2>Things I've shipped<br><em>to real users.</em></h2></div>
+    <div class="sys">
+      <article class="card big rv">
+        <div>
+          <span class="mono">FNZ · Live since Sep 2026</span>
+          <h3>Scout, an AI engineer for the whole company</h3>
+          <p>Scout understands FNZ's codebase and infrastructure and is connected to Teams, Jira and Confluence. It helps engineers solve issues, build features, write documentation and catch up on meetings. I built its <b>codebase retrieval (RAG) layer, agent workflows and prompts</b>, and its <b>guardrails and AI governance engine</b>, evaluations and backend services.</p>
+          <div class="stat-row">
+            <div class="stat"><b>5K+</b><span>employees</span></div>
+            <div class="stat"><b>~5.7K</b><span>queries a day</span></div>
+          </div>
+          <div class="chips"><span class="chip">RAG</span><span class="chip">AI Agents</span><span class="chip">LLM Evals</span><span class="chip">Guardrails</span><span class="chip">Python</span></div>
+        </div>
+        <svg class="diagram" viewBox="0 0 560 340" role="img" aria-label="Diagram: a question flows through retrieval, agent workflows and guardrails before an answer is returned">
+          <path id="p1" d="M70 170 C 120 170, 120 170, 170 170"/>
+          <path id="p2" d="M250 170 C 290 170, 290 90, 330 90"/>
+          <path id="p3" d="M250 170 C 290 170, 290 250, 330 250"/>
+          <path id="p4" d="M410 90 C 450 90, 450 170, 470 170"/>
+          <path id="p5" d="M410 250 C 450 250, 450 170, 470 170"/>
+          <path d="M210 60 L 210 140" stroke-dasharray="3 4"/>
+          <path d="M210 280 L 210 200" stroke-dasharray="3 4"/>
+          <g class="node"><rect x="10" y="150" width="60" height="40" rx="10"/><text x="40" y="174" text-anchor="middle">Ask</text></g>
+          <g class="node core"><rect x="170" y="145" width="80" height="50" rx="12"/><text x="210" y="174" text-anchor="middle">Retrieval</text></g>
+          <g class="node"><rect x="160" y="22" width="100" height="36" rx="10"/><text x="210" y="44" text-anchor="middle">Codebase</text></g>
+          <g class="node"><rect x="140" y="282" width="140" height="36" rx="10"/><text x="210" y="304" text-anchor="middle">Jira · Confluence</text></g>
+          <g class="node core"><rect x="330" y="68" width="80" height="44" rx="12"/><text x="370" y="94" text-anchor="middle">Agents</text></g>
+          <g class="node core"><rect x="330" y="228" width="80" height="44" rx="12"/><text x="370" y="254" text-anchor="middle">Guardrails</text></g>
+          <g class="node"><rect x="470" y="150" width="80" height="40" rx="10"/><text x="510" y="174" text-anchor="middle">Answer</text></g>
+          <circle visibility="hidden" class="pkt" r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion><set attributeName="visibility" to="visible" begin="0s"/></circle>
+          <circle visibility="hidden" class="pkt" r="4"><animateMotion dur="2.6s" begin=".9s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion><set attributeName="visibility" to="visible" begin=".9s"/></circle>
+          <circle visibility="hidden" class="pkt b" r="4"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion><set attributeName="visibility" to="visible" begin="1.3s"/></circle>
+          <circle visibility="hidden" class="pkt" r="4"><animateMotion dur="2.6s" begin="1.8s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion><set attributeName="visibility" to="visible" begin="1.8s"/></circle>
+          <circle visibility="hidden" class="pkt b" r="4"><animateMotion dur="2.6s" begin="2.2s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion><set attributeName="visibility" to="visible" begin="2.2s"/></circle>
+        </svg>
+      </article>
 
-      <div class="tech">
-        <i class="devicon-git-plain-wordmark colored"></i>
-        <i class="devicon-jetbrains-plain colored"></i>
-        <i class="devicon-visualstudio-plain colored"></i>
-        <i class="devicon-linux-plain"></i>
-        <i class="devicon-androidstudio-plain colored"></i>
-      </div>
+      <article class="card half rv">
+        <span class="mono">Automation Excellence Award · FNZ India Hackathon</span>
+        <h3>A multi-agent system that sees delivery risk coming</h3>
+        <p>I led a team of 5 to build agents that turn conversations into delivery plans, predict risk from work signals, raise alerts and standardise documentation. The <b>BMO India team adopted it</b> for managing their delivery.</p>
+        <div class="chips"><span class="chip">Multi-Agent</span><span class="chip">Qdrant</span><span class="chip">SQL</span><span class="chip">LLMs</span></div>
+      </article>
+
+      <article class="card half rv">
+        <span class="mono">FNZ · Bank of Montreal</span>
+        <h3>Backend that moves real money</h3>
+        <p>I owned critical pipelines for the first-ever Tax pod for Bank of Montreal, automating <b>100K+ client tax reports a year</b>, and streamlined service paths across eight platforms to cut database round-trips by <b>~20%</b>. I've also root-caused and resolved 10+ production incidents, often on calls with clients.</p>
+        <div class="chips"><span class="chip">C#</span><span class="chip">.NET</span><span class="chip">SQL Server</span><span class="chip">Distributed Workflows</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="mono">03 / Research</span><h2>Reading people<br><em>from radio waves.</em></h2></div>
+    <article class="paper rv">
       <div>
-        <i class="devicon-pytorch-original colored"></i>
-        <i class="devicon-tensorflow-original colored"></i>
-        <i class="devicon-pandas-plain"></i>
-        <i class="devicon-jupyter-plain-wordmark colored"></i>
-        <i class="devicon-apachekafka-original colored"></i>
+        <span class="mono venue">ACM Transactions on Sensor Networks · 2026</span>
+        <h3>Harnessing WiFi Sensing for Video-less Assessment of Participants' Engagement during Online Meetings</h3>
+        <p>Cameras are intrusive, so we asked if the WiFi already in the room could tell whether someone is paying attention. Using channel state information, our model reached <b>95%+ accuracy</b> and beat SOTA baselines (SHARP, Bi-LSTM, TCN, Transformers). I then pruned and quantised it so it could actually be deployed. It won the Best B.Tech Project Award at IIIT Delhi.</p>
+        <div class="cta"><a class="btn" href="https://doi.org/10.1145/3848502" target="_blank" rel="noopener">Read the paper ↗</a></div>
       </div>
+      <svg class="wave" id="csi" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </article>
+    <div class="res-grid">
+      <article class="card rv">
+        <span class="mono">AI Institute, University of South Carolina · 2024</span>
+        <h3>Is this image real?</h3>
+        <p>Built a benchmark for authenticating AI-generated images using diffusion models, CLIP and saliency analysis, with prompt optimisation for text and image coherence.</p>
+      </article>
+      <article class="card rv">
+        <span class="mono">Centre of Excellence in Healthcare, IIIT Delhi · 2024</span>
+        <h3>LLMs for the ICU</h3>
+        <p>Generated LLM embeddings of ICU time series (Time-LLM, Llama, MedBERT, LoRA) and tested how much temporal structure they keep through ablations. Our paper on early prediction of an abnormal shock index is under review at Artificial Intelligence in Medicine.</p>
+      </article>
     </div>
-<!--     <a class="down" href="#work-experience" data-scroll>
-      <i class="fas fa-angles-down fa-bounce" aria-hidden="true"></i>
-    </a> -->
-  </section>
+  </div>
+</section>
 
-<!--   <section id="work-experience">
-    <div class="user-details">
-      <h1>My Work Experience</h1>
-      <picture>
-        <source
-          type="image/webp"
-          srcset="./assets/img/webp/Professional-Picture-M.webp"
-          alt="Professional Me"
-          width="20%"
-          style="border-radius: 50%"
-        />
-        <img
-          src="./assets/img/jpg/Professional-Picture-Me_2.jpg"
-          alt="Professional Me"
-          width="20%"
-          style="border-radius: 50%"
-        />
-      </picture>
-      <p>
-        A passionate technology enthusiast with a knack for tackling important real-world challenges. My experience spans across machine learning, natural language processing, computer vision, software development, and data analytics, where I focus on creating solutions that drive innovation and efficiency.
-
-With a foundation in competitive programming, I approach challenges with a strategic and analytical mindset. I’m passionate about collaborating on projects that harness advanced technology to solve complex problems and make a lasting impact.
-      </p>
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="mono">04 / Projects</span><h2>Built after hours,<br><em>for the love of it.</em></h2></div>
+    <div class="proj-list">
+      <div class="proj feat rv"><span class="n mono">01</span><h3>Agent Distillation</h3><p>An agent harness that distills a frontier model's SQL tool-use traces into a LoRA-tuned Qwen 7B (SFT), served on vLLM for fast, self-hosted inference on a real business task.</p><span class="t mono">LoRA · SFT · vLLM</span></div>
+      <div class="proj rv"><span class="n mono">02</span><h3>MindBuddy</h3><p>An event-driven AI career platform. Its mentor, SAARTHI, combines persistent user context with hybrid deterministic and LLM reasoning across 1,388 career pathways.</p><span class="t mono">LLMs · AWS SQS</span></div>
+      <div class="proj rv"><span class="n mono">03</span><h3>YeNo</h3><p>A binary prediction exchange I co-built: order book, pricing pipelines and liquidity management serving ~1K concurrent traders and ~50K orders.</p><span class="t mono">Distributed Systems</span></div>
+      <div class="proj rv"><span class="n mono">04</span><h3>Custom Memory Allocator</h3><p>A C++ memory manager on Linux with custom system calls and memory reuse, 50% faster than malloc on the workload I tested.</p><span class="t mono">C++ · Linux</span></div>
+      <div class="proj rv"><span class="n mono">05</span><h3>DreamerV3, Elsewhere</h3><p>Implemented the DreamerV3 world-model RL algorithm across diverse control domains, beating generalised and fine-tuned baselines (PPO, IRIS).</p><span class="t mono">Reinforcement Learning</span></div>
+      <div class="proj rv"><span class="n mono">06</span><h3>Neural Style Transfer</h3><p>A style transfer pipeline that repaints photos in the style of an artwork while keeping 90%+ of the original resolution.</p><span class="t mono">Computer Vision</span></div>
     </div>
+  </div>
+</section>
 
-    <div class="user">
-      <div class="tech">
-        <i class="devicon-python-plain colored"></i>
-        <i class="devicon-java-plain-wordmark colored"></i>
-        <i class="devicon-cplusplus-plain colored"></i>
-        <i class="devicon-mysql-plain-wordmark"></i>
-        <i class="devicon-amazonwebservices-plain-wordmark colored"></i>
-        
-      </div>
-
-      <div class="tech">
-        <i class="devicon-git-plain-wordmark colored"></i>
-        <i class="devicon-jetbrains-plain colored"></i>
-        <i class="devicon-visualstudio-plain colored"></i>
-        <i class="devicon-linux-plain"></i>
-        <i class="devicon-androidstudio-plain colored"></i>
-      </div>
-      <div>
-        <i class="devicon-pytorch-original colored"></i>
-        <i class="devicon-tensorflow-original colored"></i>
-        <i class="devicon-pandas-plain"></i>
-        <i class="devicon-jupyter-plain-wordmark colored"></i>
-        <i class="devicon-apachekafka-original colored"></i>
-      </div>
+<section id="journey">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="mono">05 / Journey</span><h2>Where I've<br><em>been building.</em></h2></div>
+    <div class="tl">
+      <div class="tl-item now rv"><span class="mono">Jan 2025 → Present</span><h3>Analyst Developer (Backend Engineer)</h3><h4>FNZ · Gurugram</h4>
+        <ul><li>Built Scout's codebase RAG, agent workflows, evals, guardrails and AI governance engine</li><li>Led the team behind an award-winning multi-agent system adopted by BMO India</li><li>Owned Bank of Montreal tax pipelines and cut database round-trips by ~20%</li></ul></div>
+      <div class="tl-item rv"><span class="mono">Sep 2024 → Dec 2024</span><h3>Research Intern</h3><h4>AI Institute, University of South Carolina</h4><ul><li>Benchmark for authenticating AI-generated images</li></ul></div>
+      <div class="tl-item rv"><span class="mono">Oct 2024 → Dec 2024</span><h3>Undergraduate Researcher</h3><h4>Centre of Excellence in Healthcare, IIIT Delhi</h4><ul><li>LLM embeddings for ICU time series</li></ul></div>
+      <div class="tl-item rv"><span class="mono">Jun 2024 → Jul 2024</span><h3>Machine Learning Intern</h3><h4>Sopra Steria</h4><ul><li>Document AI with 93% field-level accuracy, and a RAG chatbot over 5,000 legal documents</li></ul></div>
+      <div class="tl-item rv"><span class="mono">Dec 2023 → Dec 2024</span><h3>Undergraduate Researcher</h3><h4>Networks Lab, IIIT Delhi</h4><ul><li>WiFi sensing for engagement, published in ACM TOSN</li></ul></div>
+      <div class="tl-item rv"><span class="mono">2021 → 2025</span><h3>B.Tech, Electronics and Communication Engineering</h3><h4>IIIT Delhi</h4></div>
     </div>
-  </section>
- -->
-  <footer class="footer">
-    <p>&copy; Aditya Mishra</p>
-  </footer>
+  </div>
+</section>
 
-  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-  <script src="./assets/js/sweet-scroll.min.js"></script>
-  <script src="./assets/js/google-analytics.js"></script>
-  <script src="./assets/js/main.js"></script>
+<section id="toolbox">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="mono">06 / Toolbox</span><h2>What I reach for.</h2></div>
+    <div class="tools">
+      <div class="card rv"><h3>AI and ML</h3><div class="chips"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">AI Agents</span><span class="chip">Multi-Agent Systems</span><span class="chip">LLM Evals</span><span class="chip">Fine-Tuning (LoRA, SFT)</span><span class="chip">PyTorch</span><span class="chip">Transformers</span><span class="chip">Computer Vision</span><span class="chip">NLP</span><span class="chip">RL</span></div></div>
+      <div class="card rv"><h3>Languages</h3><div class="chips"><span class="chip">Python</span><span class="chip">C#</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">Bash</span></div></div>
+      <div class="card rv"><h3>Backend and Cloud</h3><div class="chips"><span class="chip">.NET</span><span class="chip">FastAPI</span><span class="chip">REST</span><span class="chip">Microservices</span><span class="chip">Redis</span><span class="chip">RabbitMQ</span><span class="chip">AWS (SQS, OpenSearch)</span><span class="chip">Docker</span><span class="chip">CI/CD</span></div></div>
+      <div class="card rv"><h3>Data and Ops</h3><div class="chips"><span class="chip">SQL Server</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Qdrant</span><span class="chip">vLLM</span><span class="chip">New Relic</span><span class="chip">Linux</span><span class="chip">Git</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="honours">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="mono">07 / Honours</span><h2>A few <em>milestones.</em></h2></div>
+    <div class="hon">
+      <div class="card rv"><span class="mono">FNZ India</span><h3>Automation Excellence Award</h3></div>
+      <div class="card rv"><span class="mono">Adobe GenSolve 2024</span><h3>Top 5% nationally</h3></div>
+      <div class="card rv"><span class="mono">Codeforces</span><h3>Specialist, max 1457</h3></div>
+      <div class="card rv"><span class="mono">IIIT Delhi</span><h3>Best B.Tech Project</h3></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="mono">08 / Contact</span><span class="mono" style="color:var(--mute)">Always happy to talk about AI systems, research or a good problem.</span></div>
+    <a class="mail rv" href="mailto:adityamishra2024@gmail.com">Let's build<br><em>something.</em> ↗</a>
+    <div class="links rv">
+      <button class="btn solid" id="copyMail">Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/aditya-mishra-50a224252/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/Aditya-0109" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://doi.org/10.1145/3848502" target="_blank" rel="noopener">Paper ↗</a>
+    </div>
+    <footer class="mono"><span>© <span id="yr">2026</span> Aditya Mishra</span><span>Press ⌘K or / to jump anywhere</span></footer>
+  </div>
+</section>
+
+<div id="pal" role="dialog" aria-modal="true" aria-label="Quick menu">
+  <div class="pal-box"><input id="palIn" placeholder="Jump to a section or action…" autocomplete="off" /><ul id="palList"></ul></div>
+</div>
+<div id="toast">Email copied</div>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* ---- hero: WiFi interference field; the cursor is the person being sensed ---- */
+  const cv = document.getElementById('field'), cx = cv.getContext('2d');
+  let W=0,H=0,DPR=1,gap=16,pts=[],mouse={x:-9999,y:-9999,tx:-9999,ty:-9999,on:false};
+  const tx=[{x:.82,y:.22,k:.055,s:1},{x:.12,y:.30,k:.047,s:.85},{x:.58,y:.95,k:.06,s:.7}];
+  function size(){
+    DPR=Math.min(devicePixelRatio||1,2); W=cv.clientWidth; H=cv.clientHeight;
+    cv.width=W*DPR; cv.height=H*DPR; cx.setTransform(DPR,0,0,DPR,0,0);
+    gap = W<700?20:16; pts=[];
+    for(let y=gap/2;y<H;y+=gap) for(let x=gap/2;x<W;x+=gap) pts.push(x,y);
+  }
+  function frame(t){
+    t*=.001; cx.clearRect(0,0,W,H);
+    mouse.x+= (mouse.tx-mouse.x)*.12; mouse.y+=(mouse.ty-mouse.y)*.12;
+    const S=tx.map(s=>({x:s.x*W,y:s.y*H,k:s.k,s:s.s}));
+    for(let i=0;i<pts.length;i+=2){
+      const x=pts[i],y=pts[i+1]; let a=0;
+      for(const s of S){const d=Math.hypot(x-s.x,y-s.y)+1; a+=s.s*Math.sin(d*s.k - t*2.2)*Math.min(1,140/Math.sqrt(d*40));}
+      let m=0;
+      if(mouse.on){const d=Math.hypot(x-mouse.x,y-mouse.y); m=Math.exp(-d*d/(2*150*150)); a+= 1.6*m*Math.sin(d*.09 - t*5);}
+      const v=Math.max(0,a/2.4); const r=.6+v*1.9+m*1.2;
+      if(v<.05 && m<.02) continue;
+      cx.fillStyle = m>.08 ? `rgba(212,255,74,${Math.min(1,.15+v*.8+m*.5)})` : `rgba(236,232,223,${Math.min(.55,v*.5)})`;
+      cx.fillRect(x-r/2,y-r/2,r,r);
+    }
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  addEventListener('resize',()=>{size(); if(reduce) frame(0);});
+  const hero=document.getElementById('hero');
+  hero.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect(); mouse.tx=e.clientX-b.left; mouse.ty=e.clientY-b.top; if(!mouse.on){mouse.x=mouse.tx;mouse.y=mouse.ty;} mouse.on=true;});
+  hero.addEventListener('pointerleave',()=>mouse.on=false);
+  size(); reduce ? frame(1500) : requestAnimationFrame(frame);
+
+  /* ---- research: live CSI-style subcarrier traces ---- */
+  const svg=document.getElementById('csi'), NS='http://www.w3.org/2000/svg', lines=[];
+  const cols=['#d4ff4a','#7cf0c8','#ece8df','#ff8a4c'];
+  for(let j=0;j<4;j++){const p=document.createElementNS(NS,'path'); p.setAttribute('fill','none'); p.setAttribute('stroke',cols[j]); p.setAttribute('stroke-width', j?1:1.6); p.setAttribute('opacity', j?.45:.95); svg.appendChild(p); lines.push(p);}
+  function csi(t){
+    t*=.001;
+    lines.forEach((p,j)=>{let d=''; for(let x=0;x<=400;x+=4){const att=Math.sin(t*.7+j)*.5+.5; const y=110+Math.sin(x*.035+t*1.6+j*1.3)*(26+j*6)*att+Math.sin(x*.11-t*2.4+j)*8+Math.sin(x*.012+t*.4)*18*(j===0?1:.5); d+=(x?'L':'M')+x+' '+y.toFixed(1);} p.setAttribute('d',d);});
+    if(!reduce) requestAnimationFrame(csi);
+  }
+  reduce ? csi(1200) : requestAnimationFrame(csi);
+
+  /* ---- reveal on scroll ---- */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  /* ---- copy email ---- */
+  const toast=document.getElementById('toast');
+  function copyMail(){navigator.clipboard && navigator.clipboard.writeText('adityamishra2024@gmail.com').then(()=>{toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1600);});}
+  document.getElementById('copyMail').addEventListener('click',copyMail);
+
+  /* ---- command palette ---- */
+  const pal=document.getElementById('pal'), pin=document.getElementById('palIn'), pl=document.getElementById('palList');
+  const items=[['About','#about'],['Systems: Scout and more','#systems'],['Research: WiFi sensing paper','#research'],['Projects','#projects'],['Journey','#journey'],['Toolbox','#toolbox'],['Honours','#honours'],['Contact','#contact'],
+    ['Copy email',copyMail,'action'],['Open LinkedIn','https://www.linkedin.com/in/aditya-mishra-50a224252/','link'],['Open GitHub','https://github.com/Aditya-0109','link'],['Read the ACM TOSN paper','https://doi.org/10.1145/3848502','link']];
+  let sel=0, shown=items;
+  function render(){pl.innerHTML=''; shown.forEach((it,i)=>{const li=document.createElement('li'); li.className=i===sel?'on':''; li.innerHTML=`${it[0]}<span>${it[2]||'jump'}</span>`; li.onclick=()=>go(it); pl.appendChild(li);});}
+  function open(){pal.classList.add('open'); pin.value=''; shown=items; sel=0; render(); setTimeout(()=>pin.focus(),10);}
+  function close(){pal.classList.remove('open');}
+  function go(it){close(); if(typeof it[1]==='function') it[1](); else if(it[2]==='link') window.open(it[1],'_blank','noopener'); else document.querySelector(it[1]).scrollIntoView({behavior:reduce?'auto':'smooth'});}
+  pin.addEventListener('input',()=>{const q=pin.value.toLowerCase(); shown=items.filter(i=>i[0].toLowerCase().includes(q)); sel=0; render();});
+  addEventListener('keydown',e=>{
+    if((e.key==='k'&&(e.metaKey||e.ctrlKey))||(e.key==='/'&&document.activeElement.tagName!=='INPUT')){e.preventDefault(); pal.classList.contains('open')?close():open(); return;}
+    if(!pal.classList.contains('open')) return;
+    if(e.key==='Escape') close();
+    else if(e.key==='ArrowDown'){sel=Math.min(sel+1,shown.length-1);render();e.preventDefault();}
+    else if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);render();e.preventDefault();}
+    else if(e.key==='Enter'&&shown[sel]) go(shown[sel]);
+  });
+  pal.addEventListener('click',e=>{if(e.target===pal) close();});
+  document.getElementById('palBtn').addEventListener('click',open);
+})();
+</script>
 </body>
 </html>
