@@ -394,7 +394,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border
 
 <section id="toolbox">
   <div class="wrap">
-    <div class="sec-head rv"><span class="mono">06 / Toolbox</span><h2>Skills and <em>tech stack.</em></h2></div>
+    <div class="sec-head rv"><span class="mono">06 / Skills</span><h2>Skills and <em>tech stack.</em></h2></div>
     <div class="tools">
       <div class="card rv"><h3>AI and ML</h3><div class="chips"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">AI Agents</span><span class="chip">Multi-Agent Systems</span><span class="chip">LLM Evals</span><span class="chip">Fine-Tuning (LoRA, SFT)</span><span class="chip">PyTorch</span><span class="chip">Transformers</span><span class="chip">Computer Vision</span><span class="chip">NLP</span><span class="chip">RL</span></div></div>
       <div class="card rv"><h3>Languages</h3><div class="chips"><span class="chip">Python</span><span class="chip">C#</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">Bash</span></div></div>
@@ -494,7 +494,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border
 
   /* ---- command palette ---- */
   const pal=document.getElementById('pal'), pin=document.getElementById('palIn'), pl=document.getElementById('palList');
-  const items=[['About','#about'],['Systems: Scout and more','#systems'],['Research: WiFi sensing paper','#research'],['Projects','#projects'],['Journey','#journey'],['Toolbox','#toolbox'],['Honours','#honours'],['Contact','#contact'],
+  const items=[['About','#about'],['Systems: Scout and more','#systems'],['Research: WiFi sensing paper','#research'],['Projects','#projects'],['Journey','#journey'],['Skills','#toolbox'],['Honours','#honours'],['Contact','#contact'],
     ['Copy email',copyMail,'action'],['Open LinkedIn','https://www.linkedin.com/in/aditya-mishra-50a224252/','link'],['Open GitHub','https://github.com/Aditya-0109','link'],['Read the ACM TOSN paper','https://doi.org/10.1145/3848502','link']];
   let sel=0, shown=items;
   function render(){pl.innerHTML=''; shown.forEach((it,i)=>{const li=document.createElement('li'); li.className=i===sel?'on':''; li.innerHTML=`${it[0]}<span>${it[2]||'jump'}</span>`; li.onclick=()=>go(it); pl.appendChild(li);});}
