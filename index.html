@@ -144,6 +144,8 @@ h2 em{font-style:italic;color:var(--mute)}
 .proj p{color:#bdb9af}
 .proj .t{color:var(--mute);text-align:right}
 .proj.feat h3{color:var(--sig)}
+.plink{transition:color .25s}.plink:hover{color:var(--sig)}
+.ulink{color:var(--sig);border-bottom:1px solid rgba(212,255,74,.4)}.ulink:hover{border-color:var(--sig)}
 @media (max-width:900px){.proj{grid-template-columns:1fr;gap:10px}.proj .t{text-align:left}}
 
 /* timeline */
@@ -367,7 +369,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border
     <div class="proj-list">
       <div class="proj feat rv"><span class="n mono">01</span><h3>Agent Distillation</h3><p>An agent harness that distills a frontier model's SQL tool-use traces into a LoRA-tuned Qwen 7B (SFT), served on vLLM for fast, self-hosted inference on a real business task.</p><span class="t mono">LoRA · SFT · vLLM</span></div>
       <div class="proj rv"><span class="n mono">02</span><h3>MindBuddy</h3><p>An event-driven AI career platform. Its mentor, SAARTHI, combines persistent user context with hybrid deterministic and LLM reasoning across 1,388 career pathways.</p><span class="t mono">LLMs · AWS SQS</span></div>
-      <div class="proj rv"><span class="n mono">03</span><h3>YeNo</h3><p>A binary prediction exchange I co-built: order book, pricing pipelines and liquidity management serving ~1K concurrent traders and ~50K orders.</p><span class="t mono">Distributed Systems</span></div>
+      <div class="proj rv"><span class="n mono">03</span><h3><a href="https://yeno.market/" target="_blank" rel="noopener" class="plink">YeNo ↗</a></h3><p>A prediction market I co-built: order book, pricing pipelines and liquidity management serving ~1K concurrent traders and ~50K orders. <a href="https://yeno.market/" target="_blank" rel="noopener" class="ulink">yeno.market</a></p><span class="t mono">Distributed Systems</span></div>
       <div class="proj rv"><span class="n mono">04</span><h3>Custom Memory Allocator</h3><p>A C++ memory manager on Linux with custom system calls and memory reuse, 50% faster than malloc on the workload I tested.</p><span class="t mono">C++ · Linux</span></div>
       <div class="proj rv"><span class="n mono">05</span><h3>DreamerV3, Elsewhere</h3><p>Implemented the DreamerV3 world-model RL algorithm across diverse control domains, beating generalised and fine-tuned baselines (PPO, IRIS).</p><span class="t mono">Reinforcement Learning</span></div>
       <div class="proj rv"><span class="n mono">06</span><h3>Neural Style Transfer</h3><p>A style transfer pipeline that repaints photos in the style of an artwork while keeping 90%+ of the original resolution.</p><span class="t mono">Computer Vision</span></div>
@@ -392,7 +394,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border
 
 <section id="toolbox">
   <div class="wrap">
-    <div class="sec-head rv"><span class="mono">06 / Toolbox</span><h2>What I reach for.</h2></div>
+    <div class="sec-head rv"><span class="mono">06 / Toolbox</span><h2>Skills and <em>tech stack.</em></h2></div>
     <div class="tools">
       <div class="card rv"><h3>AI and ML</h3><div class="chips"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">AI Agents</span><span class="chip">Multi-Agent Systems</span><span class="chip">LLM Evals</span><span class="chip">Fine-Tuning (LoRA, SFT)</span><span class="chip">PyTorch</span><span class="chip">Transformers</span><span class="chip">Computer Vision</span><span class="chip">NLP</span><span class="chip">RL</span></div></div>
       <div class="card rv"><h3>Languages</h3><div class="chips"><span class="chip">Python</span><span class="chip">C#</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">Bash</span></div></div>
